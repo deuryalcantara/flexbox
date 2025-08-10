@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Landing — Deury Alcántara</title>
+  <meta name="description" content="Landing page interactiva personalizada (Flexbox, Grid, ScrollReveal)" />
+  <style>
+    :root{
+      --accent:#0ea5a4;
+      --accent-dark:#02827f;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f7f9fb;
+      --glass: rgba(255,255,255,0.6);
+      --radius:16px;
+      --max:1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      background: linear-gradient(180deg,var(--bg),#eef7f6 60%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      display:flex;
+      justify-content:center;
+      padding:40px 16px;
+    }
+
+    .page{
+      width:100%;
+      max-width:var(--max);
+    }
+
+    header.hero{
+      display:flex;
+      gap:24px;
+      align-items:center;
+      justify-content:space-between;
+      padding:28px;
+      background:linear-gradient(135deg,var(--card),var(--glass));
+      border-radius:var(--radius);
+      box-shadow:0 6px 30px rgba(2,130,127,0.08);
+      margin-bottom:22px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      min-width:250px;
+    }
+    .logo{
+      width:72px;height:72px;border-radius:12px;background:var(--accent);
+      display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px;
+      box-shadow:0 6px 18px rgba(2,130,127,0.18);
+    }
+    .brand h1{margin:0;font-size:1.25rem}
+    .brand p{margin:0;color:var(--muted);font-size:.95rem}
+
+    .hero-actions{
+      display:flex;gap:12px;align-items:center;
+    }
+    .btn{
+      padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600;
+      background:var(--accent);color:white;box-shadow:0 6px 18px rgba(2,130,127,0.12);
+    }
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(2,130,127,0.12)}
+
+    .intro{
+      display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center;
+      margin-bottom:20px;
+    }
+    .card{
+      background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 20px rgba(2,8,23,0.04);
+    }
+
+    .lead{
+      font-size:1.02rem;color:#06202a;margin-bottom:8px;
+    }
+    .highlight{color:var(--accent-dark);font-weight:700}
+
+    .gallery{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;
+    }
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:10px;display:block;cursor:pointer;transition:transform .25s ease, box-shadow .25s ease}
+    .gallery img:hover{transform:scale(1.03);box-shadow:0 20px 40px rgba(2,130,127,0.12)}
+
+    form.inline{
+      display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center
+    }
+    input[type="text"], input[type="email"]{
+      padding:12px;border-radius:10px;border:1px solid #e6eef0;min-width:200px;flex:1;
+    }
+    form .submit{min-width:140px}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted)}
+
+    .reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.2,.9,.2,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media (max-width:880px){
+      .intro{grid-template-columns:1fr}
+      header.hero{padding:18px}
+    }
+
+    .muted{color:var(--muted);font-size:.95rem}
+
+    .carousel-wrap{position:relative;overflow:hidden;border-radius:12px}
+    .carousel-track{display:flex;transition:transform .45s ease}
+    .carousel-item{min-width:100%;flex-shrink:0}
+    .carousel-controls{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:8px}
+    .control{background:rgba(0,0,0,0.45);color:white;border-radius:8px;border:0;padding:8px 10px;cursor:pointer}
+
+    .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:60}
+    .lightbox img{max-width:90%;max-height:80%;border-radius:10px}
+    .lightbox.show{display:flex}
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <header class="hero reveal">
+      <div class="brand">
+        <div class="logo">DA</div>
+        <div>
+          <h1>Deury Alcántara</h1>
+          <p class="muted">Diseño & Desarrollo · Landing interactiva</p>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn" id="scrollBtn">Conocer más</button>
+        <a href="#form" class="btn ghost">Contacto</a>
+      </div>
+    </header>
+
+    <section class="intro reveal">
+      <div class="card">
+        <h2>Hola, mi nombre es Deury Alcantara</h2>
+        <p class="lead">Me gusta construir interfaces limpias, usar <span class="highlight">Flexbox</span> y <span class="highlight">CSS Grid</span> para lograr diseños responsivos.</p>
+        <p class="muted">Este proyecto usa las principales herramientas aprendidas.</p>
+
+        <div style="margin-top:16px;">
+          <h3 style="margin:0 0 8px 0">Habilidades</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="card" style="padding:6px 10px;background:linear-gradient(90deg,#e6fffb,#f0fdfa);border-radius:999px;font-weight:600;color:var(--accent-dark)">HTML</span>
+            <span class="card" style="padding:6px 10px;background:linear-gradient(90deg,#e6fffb,#f0fdfa);border-radius:999px;font-weight:600;color:var(--accent-dark)">JavaScript</span>
+            <span class="card" style="padding:6px 10px;background:linear-gradient(90deg,#e6fffb,#f0fdfa);border-radius:999px;font-weight:600;color:var(--accent-dark)">Accesibilidad</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" aria-hidden="false">
+        <h3 style="margin-top:0">Contacto rápido</h3>
+        <p class="muted">¿Tienes un proyecto? Hablemos.</p>
+        <p style="margin:8px 0"><strong>Email:</strong> deuryalcantara@gmail.com</p>
+        <p style="margin:8px 0"><strong>Teléfono:</strong> +1 849-359-0994</p>
+      </aside>
+    </section>
+
+    <section class="card reveal" id="galeria">
+      <h2>Galería</h2>
+      <p class="muted">Grid responsivo con lightbox (haz clic en una imagen).</p>
+
+      <div class="gallery" id="galleryGrid">
+        <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg" alt="Oficina" data-full="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg" />
+        <img src="https://images.pexels.com/photos/3861955/pexels-photo-3861955.jpeg" alt="Trabajo en equipo" data-full="https://images.pexels.com/photos/3861955/pexels-photo-3861955.jpeg" />
+        <img src="https://images.pexels.com/photos/8867434/pexels-photo-8867434.jpeg" alt="Cafetería" data-full="https://images.pexels.com/photos/8867434/pexels-photo-8867434.jpeg" />
+        <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg" alt="Oficina 2" data-full="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg" />
+        <img src="https://images.pexels.com/photos/3861955/pexels-photo-3861955.jpeg" alt="Equipo" data-full="https://images.pexels.com/photos/3861955/pexels-photo-3861955.jpeg" />
+        <img src="https://images.pexels.com/photos/8867434/pexels-photo-8867434.jpeg" alt="Amanecer" data-full="https://images.pexels.com/photos/8867434/pexels-photo-8867434.jpeg" />
+      </div>
+
+      <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+        <button id="closeLb" class="btn" style="position:absolute;top:20px;right:20px">Cerrar</button>
+        <img alt="Galería imagen" />
+      </div>
+    </section>
+
+    <section class="card reveal" id="form">
+      <h2>Suscríbete</h2>
+      <p class="muted">Recibe un correo mensual con tips de UI/UX y JavaScript.</p>
+
+      <form id="subscribeForm" class="inline" aria-label="Formulario de suscripción">
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+        <input type="email" id="email" name="email" placeholder="Tu correo" required />
+        <button type="submit" class="btn submit">Enviar</button>
+      </form>
+      <p id="mensaje" aria-live="polite"></p>
+    </section>
+
+    <footer class="reveal">
+      <p>&copy; 2025 Deury Alcántara</p>
+    </footer>
+
+  </main>
+
+  <div id="carousel" style="display:none">
+  </div>
+
+  <script>
+
+    document.getElementById('scrollBtn').addEventListener('click', ()=>{
+      document.getElementById('galeria').scrollIntoView({behavior:'smooth', block: 'start'});
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    },{threshold:0.15});
+    reveals.forEach(r=>observer.observe(r));
+
+    const gallery = document.getElementById('galleryGrid');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = lightbox.querySelector('img');
+    const closeLb = document.getElementById('closeLb');
+
+    gallery.addEventListener('click', (e)=>{
+      const img = e.target.closest('img');
+      if(!img) return;
+      lbImg.src = img.dataset.full || img.src;
+      lightbox.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      closeLb.focus();
+    });
+
+    closeLb.addEventListener('click', ()=>{
+      lightbox.classList.remove('show');
+      document.body.style.overflow = '';
+    });
+    lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) { lightbox.classList.remove('show'); document.body.style.overflow=''; } });
+
+    const form = document.getElementById('subscribeForm');
+    const mensaje = document.getElementById('mensaje');
+    form.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(nombre.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        mensaje.textContent = 'Por favor completa los campos correctamente.';
+        mensaje.style.color = 'crimson';
+        return;
+      }
+      mensaje.textContent = `¡Gracias por suscribirte, ${nombre}! Te escribiré pronto.`;
+      mensaje.style.color = 'var(--accent-dark)';
+      form.reset();
+    });
+
+    window.addEventListener('keydown',(e)=>{
+      if(e.key === 'Escape'){
+        if(lightbox.classList.contains('show')){ lightbox.classList.remove('show'); document.body.style.overflow=''; }
+      }
+    });
+
+    document.querySelectorAll('#galleryGrid img').forEach(img=>img.loading = 'lazy');
+  </script>
+</body>
+</html>
